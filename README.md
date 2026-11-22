@@ -23,7 +23,8 @@ The program detects the fact of starting or restarting the RTL simulator and adj
 
 The simulator program is based on Cooperspice:  https://www.copperspice.com/
 
-The Vivado simulator is used for simulation. Other simulators can be used, but they will require compiling other shared libraries.
+Examples are implemented for simulation in Vivado and Verilator.
+Other simulators can be used, but they will require compiling other shared libraries.
 
 The simulator program also generates image files for each received frame. File names: svga_nn.png, where nn is the frame number
 
@@ -95,7 +96,7 @@ The svga_dpi.so file must be included in the elaborate stage using the -sv_lib s
 
 Cooperspcie framework needs to be installed. Build is done using cmake.
 
-## Simulation
+## Vivado simulation
 
 Simulation is performed in the Vivado system. The test example is developed based on the vivado_simulation_example project.
 
@@ -119,7 +120,7 @@ Command files:
 * g_run.sh - running Vivado in GUI mode
 * g_run.tcl - command to restart the simulation session.
 
-## Visual Studio Code workflow
+### Visual Studio Code and Vivado workflow
 
 * Open labs/99_svga/svga_osc/run_sim_vivado/sim_01 directory in Visual Studio Code built-in terminal
 * Perform setup for the modeling system: source ../env.sh
@@ -142,6 +143,40 @@ To restart the modeling session:
 Before running relaunch_sim, you must save all changes in the time diagram windows.
 
 You can add instructions to open new time diagram windows to the g_run.tcl file. To add, use the -view <name>.wcfg parameter
+
+
+
+## Verilator simulation
+
+The test example uses the same source files as the Vivado example, with the svga_dpi_dll/verilator directory added.
+
+Simulation is performed in the run_sim_verilator/sim_xx directory of the selected project. For the svga_osc example and the tb_01 test, the working directory will be: labs/99_svga/svga_osc/run_sim_verilator/sim_01
+
+Command files:
+
+* compile.sh - source code compilation. The systemverilog.sh file contains a list of files to compile
+* c_run_0.sh - running simulation in command line mode
+* gtk_run.sh - launching GTKWave
+
+There is no elaborate.sh file, because the whole build is done inside compile.sh.
+gtk_run.sh starts GTKWave for viewing waveforms. Run it after c_run_0.sh has finished.
+
+### Visual Studio Code and Verilator workflow
+
+* Open the labs/99_svga/svga_osc/run_sim_verilator/sim_01 directory in the Visual Studio Code built-in terminal
+* Compile: ./compile.sh
+* Start the simulation session: ./c_run_0.sh
+* Start GTKWave
+    * Open the labs/99_svga/svga_osc/run_sim_verilator/sim_01 directory (Open Container Folder)
+    * Open a terminal
+    * Run: ./gtk_run.sh
+
+To restart the simulation session:
+* Actions in the Visual Studio Code built-in terminal (it is assumed that it is open)
+    * Compile: ./compile.sh
+    * Start the simulation session: ./c_run_0.sh
+* Actions in GTKWave:
+    * Run the "Reload Waveform" command
 
 ## Differences from the basics-graphics-music project (https://github.com/yuri-panchul/basics-graphics-music)
 

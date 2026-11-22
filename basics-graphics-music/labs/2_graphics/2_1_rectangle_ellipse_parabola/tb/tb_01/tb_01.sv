@@ -139,7 +139,7 @@ tb_01_if    s(clk);
 
 task tb_init;
 
-    _s = s;
+    //_s = s;
 
     reset_n = '0;
 
@@ -161,10 +161,15 @@ initial begin : generate_test_sequence
     0: begin
 
         tb_01_prepare();
-        fork
-                tb_01_seq_key();
+        //fork
+        //        tb_01_seq_key();
         //     tb_02_monitor( _st1 );
-        join
+        //join
+        for( int ii=0; ii<16; ii++ ) begin
+            @(posedge clk iff vsync );
+            @(posedge clk iff ~vsync );
+            s.key <= s.key + 1;
+        end
 
         #500;
         test_done=1;        
@@ -196,8 +201,8 @@ localparam          w_x = 10;
 localparam          w_y = 10;
 
 logic               display_on;
-//logic               hsync;
-//logic               vsync;
+logic               hsync;
+logic               vsync;
 
 
 logic [w_x-1:0]     x;
@@ -244,8 +249,8 @@ i_vga
 (
     .clk         (      clk          ),
     .rst         (      ~reset_n     ),
-    .hsync       (      s.hsync      ),
-    .vsync       (      s.vsync      ),
+    .hsync       (      hsync      ),
+    .vsync       (      vsync      ),
     .display_on  (      display_on   ),
     .hpos        (      x            ),
     .vpos        (      y            ),
@@ -271,8 +276,8 @@ sim_svga
     .x,
     .y,
 
-    .hsync              (   s.hsync   ),
-    .vsync              (   s.vsync   ),
+    .hsync              (   hsync   ),
+    .vsync              (   vsync   ),
 
     .red,
     .green,
