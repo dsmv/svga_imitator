@@ -33,7 +33,7 @@ __Общая структура системы__
 Примеры изображений:
 * 2_1_rectangle_ellipse_parabola [2_1_rectangle_ellipse_parabola.md](./doc/2_1_rectangle_ellipse_parabola.md)
 * svga_osc [svga_osc.md](./doc/svga_osc.md)
-
+* svga_abc [svga_abc.md](./doc/svga_abc.md)
 
 
 ## Используемые проекты
@@ -136,3 +136,26 @@ __Общая структура системы__
 
 В файл g_run.tcl можно добавить указания на открытие новых окон временных диаграмм. Для добавления импользуется параметр -view <имя>.wcfg
 
+## Отличия от проекта basics-graphics-music  (https://github.com/yuri-panchul/basics-graphics-music)
+
+* Ограничено количество базовых плат, добавлены новые режимы 
+    * rzrd_svga - плата rzrd с контроллером для режима SVGA 1024x768
+        * режим SVGA 1024x768
+        * дополнительные четырёх битные сигналы vgaext
+        * Сигнал mic_we
+        * используется частота 65 MHz для сигнала clk
+    * omdazz, rzrd - оригинальные компоненты
+* Ограничено количество примеров
+    * 2_1_rectangle_ellipse_parabola - базовый пример формирвония изображения
+* Добавлены новые примеры
+    * 98_litex - группа примеров с использованием Litex
+    * 98_svga  - группа примеров с режимом svga
+* Используется файл add_dirs.d - добавление в синтез дополнительных каталогов с исходными текстами
+
+
+## Примеры
+
+| __Название__                                                                  | __Описание__
+|  :---:                                                                        | :---
+|   [svga_osc](./basics-graphics-music/labs/99_svga/svga_osc/readme_rus.md)     | Отображение сигнала с микрофона в режиме осциллографа
+|   [svga_abc](./basics-graphics-music/labs/99_svga/svga_abc/readme_rus.md)     | Использование знакогенератора

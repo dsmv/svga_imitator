@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="\$unit_sim_inn441_sv_645106177 " />
+            <top_module name="tb" />
+            <top_module name="tb_01_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="3,092,805,092 ps"></ZoomStartTime>
+      <ZoomEndTime time="3,092,805,102 ps"></ZoomEndTime>
+      <Cursor1Time time="3,092,805,100 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="250"></NameColumnWidth>
+      <ValueColumnWidth column_width="66"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="23" />
+   <wvobject fp_name="divider218" type="divider">
+      <obj_property name="label">TEXT_ROM</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/text_rom/clock">
+      <obj_property name="ElementShortName">clock</obj_property>
+      <obj_property name="ObjectShortName">clock</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/text_rom/index">
+      <obj_property name="ElementShortName">index[7:0]</obj_property>
+      <obj_property name="ObjectShortName">index[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/text_rom/sub_index">
+      <obj_property name="ElementShortName">sub_index[2:0]</obj_property>
+      <obj_property name="ObjectShortName">sub_index[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/text_rom/bitmap_out">
+      <obj_property name="ElementShortName">bitmap_out[7:0]</obj_property>
+      <obj_property name="ObjectShortName">bitmap_out[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/text_rom/bitmap">
+      <obj_property name="ElementShortName">bitmap[7:0]</obj_property>
+      <obj_property name="ObjectShortName">bitmap[7:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="divider201" type="divider">
+      <obj_property name="label">VIDEO_MEMORY</obj_property>
+      <obj_property name="DisplayName">label</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_memory/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_memory/reset_p">
+      <obj_property name="ElementShortName">reset_p</obj_property>
+      <obj_property name="ObjectShortName">reset_p</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_memory/reset_done">
+      <obj_property name="ElementShortName">reset_done</obj_property>
+      <obj_property name="ObjectShortName">reset_done</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/r_addr">
+      <obj_property name="ElementShortName">r_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">r_addr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/r_data">
+      <obj_property name="ElementShortName">r_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">r_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/w_addr">
+      <obj_property name="ElementShortName">w_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">w_addr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/w_data">
+      <obj_property name="ElementShortName">w_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">w_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_memory/w_valid">
+      <obj_property name="ElementShortName">w_valid</obj_property>
+      <obj_property name="ObjectShortName">w_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/memory">
+      <obj_property name="ElementShortName">memory[0:4095][11:0]</obj_property>
+      <obj_property name="ObjectShortName">memory[0:4095][11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/w_addr_x">
+      <obj_property name="ElementShortName">w_addr_x[11:0]</obj_property>
+      <obj_property name="ObjectShortName">w_addr_x[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/w_data_x">
+      <obj_property name="ElementShortName">w_data_x[7:0]</obj_property>
+      <obj_property name="ObjectShortName">w_data_x[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_memory/w_valid_x">
+      <obj_property name="ElementShortName">w_valid_x</obj_property>
+      <obj_property name="ObjectShortName">w_valid_x</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/stp">
+      <obj_property name="ElementShortName">stp[1:0]</obj_property>
+      <obj_property name="ObjectShortName">stp[1:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/cnt">
+      <obj_property name="ElementShortName">cnt[12:0]</obj_property>
+      <obj_property name="ObjectShortName">cnt[12:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_memory/rstp">
+      <obj_property name="ElementShortName">rstp</obj_property>
+      <obj_property name="ObjectShortName">rstp</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_memory/INIT_VALUE">
+      <obj_property name="ElementShortName">INIT_VALUE[7:0]</obj_property>
+      <obj_property name="ObjectShortName">INIT_VALUE[7:0]</obj_property>
+   </wvobject>
+</wave_config>

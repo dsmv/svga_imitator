@@ -20,7 +20,7 @@ module video_memory
   );
 
 // Memory
-reg [11:0] memory [4096];
+reg [7:0]         memory [4096];
 
 logic [11:0]      w_addr_x;
 logic [7:0]       w_data_x;

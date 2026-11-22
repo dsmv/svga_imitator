@@ -43,6 +43,7 @@ The simulator program also generates image files for each received frame. File n
 
 * 2_1_rectangle_ellipse_parabola [2_1_rectangle_ellipse_parabola.md](./doc/2_1_rectangle_ellipse_parabola.md)
 * svga_osc [svga_osc.md](./doc/svga_osc.md)
+* svga_abc [svga_abc.md](./doc/svga_abc.md)
 
 
 ## Projects
@@ -141,3 +142,27 @@ To restart the modeling session:
 Before running relaunch_sim, you must save all changes in the time diagram windows.
 
 You can add instructions to open new time diagram windows to the g_run.tcl file. To add, use the -view <name>.wcfg parameter
+
+## Differences from the basics-graphics-music project (https://github.com/yuri-panchul/basics-graphics-music)
+
+* The number of base boards is limited, and new modes are added
+    * rzrd_svga — rzrd board with a controller for SVGA 1024x768 mode
+        * SVGA 1024x768 mode
+        * additional 4-bit vgaext signals
+        * mic_we signal
+        * 65 MHz is used for the clk signal
+    * omdazz, rzrd — original components
+* The number of examples is limited
+    * 2_1_rectangle_ellipse_parabola — basic example of image generation
+* New examples are added
+    * 98_litex — a group of examples using Litex
+    * 98_svga — a group of examples with SVGA mode
+* The add_dirs.d file is used to add extra source directories to synthesis
+
+
+## Examples
+
+| __Name__                                                                  | __Description__
+|  :---:                                                                    | :---
+|   [svga_osc](./basics-graphics-music/labs/99_svga/svga_osc/readme.md)     | Microphone signal displayed in oscilloscope mode
+|   [svga_abc](./basics-graphics-music/labs/99_svga/svga_abc/readme.md)     | Using a character generator

@@ -165,7 +165,8 @@ initial begin : generate_test_sequence
 
 
         //#500;
-        #250000000;
+        //250000000;
+        #40ms;
 
         test_done=1;        
 

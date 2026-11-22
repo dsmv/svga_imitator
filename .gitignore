@@ -15,5 +15,5 @@ xsim_coverage_report
 *.vcd
 global.txt
 env_user.sh
-
+tmp
 
