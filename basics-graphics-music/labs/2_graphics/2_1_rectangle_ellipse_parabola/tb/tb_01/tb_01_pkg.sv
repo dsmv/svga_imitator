@@ -33,9 +33,9 @@ package tb_01_pkg;
 
             $display( "tb_01_seq_key() - cadr: %d", ii );
             
-            @(posedge _s.clk iff _s.vsync );
+            // @(posedge _s.clk iff _s.vsync );
 
-            @(posedge _s.clk iff ~_s.vsync );
+            // @(posedge _s.clk iff ~_s.vsync );
 
             _s.key <= _s.key + 1;
 

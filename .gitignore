@@ -13,7 +13,10 @@ xsim_coverage_report
 *.log
 *.wdb
 *.vcd
+*.fst
 global.txt
 env_user.sh
+tmp
+obj_dir
 
 

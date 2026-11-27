@@ -78,7 +78,8 @@ end
 initial begin
 
     adc_sample = 24'hFFFFFC;
-    sd  <= 1'bz;
+    //sd  <= 1'bz;
+    sd  <= 1'b1; /* It's needed for Verilator, can't use Z-state */
     for( ; ; ) begin
 
         @(negedge ws);
@@ -97,7 +98,8 @@ initial begin
         end
         @(posedge sck);
         @(posedge sck);
-        sd <= #10 1'bz;
+        //sd <= #10 1'bz;
+        sd <= #10 1'b1; /* It's needed for Verilator, can't use Z-state */
 
         // case( state )
         //     0: begin

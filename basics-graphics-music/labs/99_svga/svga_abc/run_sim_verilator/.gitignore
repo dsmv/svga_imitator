@@ -1,0 +1,4 @@
+obj_dir
+*.vcd
+*.fst
+global.txt
