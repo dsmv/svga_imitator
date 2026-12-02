@@ -18,5 +18,5 @@ global.txt
 env_user.sh
 tmp
 obj_dir
-
+__pycache__
 
