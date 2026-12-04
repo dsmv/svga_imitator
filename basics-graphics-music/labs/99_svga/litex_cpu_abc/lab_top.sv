@@ -20,9 +20,15 @@ module lab_top
                w_y           = $clog2 ( screen_height ),
 
                // 115200 8N1 delivers one byte about every 87 us. busy falls
-               // this long after the last byte, so the gap must be longer
-               // than a character. 20 us starts the CPU between bytes.
+               // this long after the last byte. On the board the host may
+               // pause while the port drains, so synthesis waits 1 s.
+               // Simulation keeps 200 us: 1 s of simulated silence is several
+               // minutes of Verilator time.
+               `ifdef SYNTHESIS
+               hex_timeout_us = 1_000_000
+               `else
                hex_timeout_us = 200
+               `endif
 )
 (
     input                        clk,
@@ -261,7 +267,7 @@ module lab_top
     assign video_w_addr  = vram_off[11:0];
     assign video_w_data  = mmap_m_dat_w[8*vram_lane +: 8];
 
-    litex_soc_m2 litex_soc_m2_inst
+    litex_soc_top_m2 litex_soc_top_m2_inst
     (
         .clk,
         .debug,

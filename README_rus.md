@@ -199,3 +199,4 @@ __Общая структура системы__
 |  :---:                                                                        | :---
 |   [svga_osc](./basics-graphics-music/labs/99_svga/svga_osc/readme_rus.md)     | Отображение сигнала с микрофона в режиме осциллографа
 |   [svga_abc](./basics-graphics-music/labs/99_svga/svga_abc/readme_rus.md)     | Использование знакогенератора
+|   [litex_cpu_abc](./basics-graphics-music/labs/99_svga/litex_cpu_abc/readme.md)     | Использование видеопамяти с процессором

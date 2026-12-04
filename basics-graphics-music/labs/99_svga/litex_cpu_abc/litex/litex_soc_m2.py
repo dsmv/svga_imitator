@@ -12,6 +12,10 @@
 # address (READ_FIRST). The array is not cleared by reset, and port 1 stays
 # usable while reset_p is high.
 #
+# The FPGA netlist does not contain the array. Port 0 is exported as mem_*,
+# and cpu_memory (litex/rtl) is the storage, attached by litex_soc_top_m2.
+# --sim still builds the array inside this SoC and fills it from the binary.
+#
 # reset_p = 1 holds the CPU, its bus and the peripherals in reset.
 # proc_start = 1 lets the CPU run. Load the flat image through port 1 after
 # reset_p falls and before proc_start rises.
@@ -97,6 +101,18 @@ def get_dpram_ios(adr_width):
         )
     ]
 
+def get_mem_ios(adr_width):
+    # CPU side of the external RAM. The SoC drives adr/dat_w/we.
+    # dat_r comes back from cpu_memory one clock later.
+    return [
+        ("mem", 0,
+            Subsignal("adr",   Pins(adr_width)),
+            Subsignal("dat_w", Pins(32)),
+            Subsignal("dat_r", Pins(32)),
+            Subsignal("we",    Pins(4)),
+        )
+    ]
+
 # GPIO ---------------------------------------------------------------------------------------------
 
 class GpioRegs(LiteXModule):
@@ -149,6 +165,34 @@ class DualPortRam(LiteXModule):
 
         # Address is combinational. The RAM captures it on the clock edge, so
         # dat_r and ack are valid on the next cycle.
+        self.sync += [
+            bus.ack.eq(0),
+            If(bus.cyc & bus.stb & ~bus.ack, bus.ack.eq(1)),
+        ]
+
+class ExternalRamPort(LiteXModule):
+    """Wishbone slave that expects the storage to sit outside the SoC.
+
+    Same timing as DualPortRam: adr/we/dat_w are combinational, dat_r is the
+    word captured by the memory on the previous clock, ack arrives with it.
+    """
+    def __init__(self, size, bus):
+        nwords = size // 4
+        self.adr   = Signal(log2_int(nwords))
+        self.dat_w = Signal(32)
+        self.dat_r = Signal(32)
+        self.we    = Signal(4)
+
+        self.bus = bus
+        self.comb += [
+            self.adr.eq(bus.adr[:len(self.adr)]),
+            self.dat_w.eq(bus.dat_w),
+            bus.dat_r.eq(self.dat_r),
+            bus.err.eq(0),
+        ]
+        for byte in range(4):
+            self.comb += self.we[byte].eq(bus.cyc & bus.stb & bus.we & bus.sel[byte])
+
         self.sync += [
             bus.ack.eq(0),
             If(bus.cyc & bus.stb & ~bus.ack, bus.ack.eq(1)),
@@ -265,7 +309,13 @@ class LiteXSoCM2(SoCMini):
             addressing    = self.bus.addressing,
             bursting      = self.bus.bursting,
         )
-        self.ram = DualPortRam(size=RAM_SIZE, bus=ram_bus)
+        if sim:
+            self.ram = DualPortRam(size=RAM_SIZE, bus=ram_bus)
+        else:
+            # The array is cpu_memory, instantiated next to this module.
+            # Port 0 leaves through mem_*. Port 1 is the wrapper's dpram pins:
+            # the loader and the memory are both outside this netlist.
+            self.ram = ExternalRamPort(size=RAM_SIZE, bus=ram_bus)
         self.bus.add_slave(
             name   = "main_ram",
             slave  = ram_bus,
@@ -278,13 +328,13 @@ class LiteXSoCM2(SoCMini):
             self.loader = ImageLoader(self.ram, _words_from_bin(ram_init, RAM_SIZE))
             cpu_run = self.loader.done
         else:
-            platform.add_extension(get_dpram_ios(len(self.ram.ext_adr)))
-            pads = platform.request("dpram")
+            platform.add_extension(get_mem_ios(len(self.ram.adr)))
+            pads = platform.request("mem")
             self.comb += [
-                self.ram.ext_adr.eq(pads.adr),
-                self.ram.ext_dat_w.eq(pads.dat_w),
-                self.ram.ext_we.eq(pads.we),
-                pads.dat_r.eq(self.ram.ext_dat_r),
+                pads.adr.eq(self.ram.adr),
+                pads.dat_w.eq(self.ram.dat_w),
+                pads.we.eq(self.ram.we),
+                self.ram.dat_r.eq(pads.dat_r),
             ]
             cpu_run = platform.request("proc_start")
         _hold_cpu_until(self, cpu_run)
