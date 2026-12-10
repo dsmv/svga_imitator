@@ -15,7 +15,7 @@ string	test_name[1:0]=
 initial begin  : create_time_diagram
     if ($test$plusargs("dump")) begin
         $dumpfile("dump.vcd");
-        $dumpvars(2);
+        $dumpvars(4);
     end
 end
 
@@ -146,11 +146,25 @@ task tb_init;
 
 endtask
 
-localparam int CYCLES_PER_BIT = (65 * 1_000_000) / 115200;
+//localparam int BAUD_RATE = 115200;
+//localparam int BAUD_RATE = 4062500;
+localparam int BAUD_RATE = 4072500;
+//localparam int CYCLES_PER_BIT = (65 * 1_000_000) / 115200;
+localparam int CYCLES_PER_BIT = (65 * 1_000_000) / BAUD_RATE;
 localparam int HELLO_AT = 24*64 + 21;
 localparam int ECHO_AT  = 25*64 + 21;
 localparam string HELLO = "Hello from PicoRV32!";
 localparam string ECHO  = "012345";
+
+// Program storage is cpu_memory next to the SoC, one array per byte lane.
+function automatic logic [31:0] cpu_ram_word(input int word_index);
+    cpu_ram_word = {
+        lab_top.litex_soc_top_m2_inst.cpu_memory_inst.mem3[word_index],
+        lab_top.litex_soc_top_m2_inst.cpu_memory_inst.mem2[word_index],
+        lab_top.litex_soc_top_m2_inst.cpu_memory_inst.mem1[word_index],
+        lab_top.litex_soc_top_m2_inst.cpu_memory_inst.mem0[word_index]
+    };
+endfunction
 
 int          frame_count = 0;
 int          load_words = 0;
@@ -257,13 +271,13 @@ initial begin : generate_test_sequence
             $display("HELLO_FAIL proc_start=%b hex_error=%b words=%0d at %0t",
                      lab_top.proc_start, lab_top.hex_error, load_words, $time);
             $display("RAM0=%h str=%h %h %h %h %h mem_addr=%h",
-                     lab_top.litex_soc_m2_inst.main_ram[0],
-                     lab_top.litex_soc_m2_inst.main_ram[1144],
-                     lab_top.litex_soc_m2_inst.main_ram[1145],
-                     lab_top.litex_soc_m2_inst.main_ram[1146],
-                     lab_top.litex_soc_m2_inst.main_ram[1147],
-                     lab_top.litex_soc_m2_inst.main_ram[1148],
-                     lab_top.litex_soc_m2_inst.picorv32_mem_addr);
+                     cpu_ram_word(0),
+                     cpu_ram_word(1144),
+                     cpu_ram_word(1145),
+                     cpu_ram_word(1146),
+                     cpu_ram_word(1147),
+                     cpu_ram_word(1148),
+                     lab_top.litex_soc_top_m2_inst.litex_soc_m2_inst.picorv32_mem_addr);
             $display("VRAM %h %h %h %h %h %h %h",
                      lab_top.i_video_memory.memory[1557],
                      lab_top.i_video_memory.memory[1558],
@@ -279,22 +293,21 @@ initial begin : generate_test_sequence
                      t_hello, frame_count, lab_top.proc_start);
             _cnt_ok++;
 
-            wait_next_origin();
-            t_frame_start = $time;
-            $display("NEXT_FRAME_START t=%0t frame_count=%0d", t_frame_start, frame_count);
-            wait_next_origin();
-            t_frame_end = $time;
-            $display("NEXT_FRAME_END t=%0t frame_count=%0d", t_frame_end, frame_count);
 
             for (i = 0; i < 6; i++) begin
                 // The CPU answers during the stop bit, so the receiver
                 // has to be waiting before that start bit.
+                $display("ECHO_SEND_BYTE i=%0d  byte=%h", i, ECHO.getc(i));
                 fork
-                    uart_send_byte(ECHO.getc(i));
+                    begin
+                        uart_send_byte(ECHO.getc(i));
+                        #10us;
+                    end
                     uart_recv_byte(got);
                 join
                 if (got !== ECHO.getc(i)) begin
                     $display("ECHO_FAIL i=%0d got=%h", i, got);
+                    $finish();
                     _cnt_error++;
                 end else begin
                     $display("ECHO_OK %c at %0t", ECHO.getc(i), $time);
@@ -322,6 +335,14 @@ initial begin : generate_test_sequence
                     _cnt_ok++;
                 end
             end
+
+            wait_next_origin();
+            t_frame_start = $time;
+            $display("NEXT_FRAME_START t=%0t frame_count=%0d", t_frame_start, frame_count);
+            wait_next_origin();
+            t_frame_end = $time;
+            $display("NEXT_FRAME_END t=%0t frame_count=%0d", t_frame_end, frame_count);
+
         end
 
         test_done = 1;
@@ -526,7 +547,9 @@ lab_top
     .screen_height  (   768  ),
     .w_red          (   4    ),
     .w_green        (   4    ),
-    .w_blue         (   4    )
+    .w_blue         (   4    ),
+    .baud_rate      (   BAUD_RATE ),
+    .hex_timeout_us (   200 )
 )
 lab_top
 (

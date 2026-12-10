@@ -5,24 +5,27 @@
    <db_ref_list>
       <db_ref path="tb_behav.wdb" id="1">
          <top_modules>
+            <top_module name="\$unit_sim_inn441_sv_1065414413 " />
             <top_module name="tb" />
             <top_module name="tb_01_pkg" />
          </top_modules>
       </db_ref>
    </db_ref_list>
    <zoom_setting>
-      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
-      <ZoomEndTime time="476.000000001 ms"></ZoomEndTime>
-      <Cursor1Time time="79.258696000 ms"></Cursor1Time>
+      <ZoomStartTime time="20,269.834063 us"></ZoomStartTime>
+      <ZoomEndTime time="20,286.974064 us"></ZoomEndTime>
+      <Cursor1Time time="20,275.432100 us"></Cursor1Time>
    </zoom_setting>
    <column_width_setting>
-      <NameColumnWidth column_width="258"></NameColumnWidth>
-      <ValueColumnWidth column_width="66"></ValueColumnWidth>
+      <NameColumnWidth column_width="334"></NameColumnWidth>
+      <ValueColumnWidth column_width="85"></ValueColumnWidth>
    </column_width_setting>
-   <WVObjectSize size="132" />
+   <WVObjectSize size="94" />
    <wave_markers>
       <marker label="" time="45855795000" />
       <marker label="" time="45835318000" />
+      <marker label="" time="2487800700" />
+      <marker label="" time="20272968100" />
    </wave_markers>
    <wvobject type="logic" fp_name="/tb/lab_top/clk">
       <obj_property name="ElementShortName">clk</obj_property>
@@ -100,9 +103,193 @@
       <obj_property name="ElementShortName">gpio[99:0]</obj_property>
       <obj_property name="ObjectShortName">gpio[99:0]</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/color">
-      <obj_property name="ElementShortName">color[11:0]</obj_property>
-      <obj_property name="ObjectShortName">color[11:0]</obj_property>
+   <wvobject type="logic" fp_name="/tb/lab_top/reset_with_key">
+      <obj_property name="ElementShortName">reset_with_key</obj_property>
+      <obj_property name="ObjectShortName">reset_with_key</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/proc_start">
+      <obj_property name="ElementShortName">proc_start</obj_property>
+      <obj_property name="ObjectShortName">proc_start</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/hex_busy">
+      <obj_property name="ElementShortName">hex_busy</obj_property>
+      <obj_property name="ObjectShortName">hex_busy</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/hex_busy_d">
+      <obj_property name="ElementShortName">hex_busy_d</obj_property>
+      <obj_property name="ObjectShortName">hex_busy_d</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/rx_byte_valid">
+      <obj_property name="ElementShortName">rx_byte_valid</obj_property>
+      <obj_property name="ObjectShortName">rx_byte_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/rx_byte_data">
+      <obj_property name="ElementShortName">rx_byte_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">rx_byte_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/tx_byte_ready">
+      <obj_property name="ElementShortName">tx_byte_ready</obj_property>
+      <obj_property name="ObjectShortName">tx_byte_ready</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/tx_byte_data">
+      <obj_property name="ElementShortName">tx_byte_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">tx_byte_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/tx_byte_valid">
+      <obj_property name="ElementShortName">tx_byte_valid</obj_property>
+      <obj_property name="ObjectShortName">tx_byte_valid</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/hex_out_valid">
+      <obj_property name="ElementShortName">hex_out_valid</obj_property>
+      <obj_property name="ObjectShortName">hex_out_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/hex_out_address">
+      <obj_property name="ElementShortName">hex_out_address[31:0]</obj_property>
+      <obj_property name="ObjectShortName">hex_out_address[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/hex_out_data">
+      <obj_property name="ElementShortName">hex_out_data[31:0]</obj_property>
+      <obj_property name="ObjectShortName">hex_out_data[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/hex_error">
+      <obj_property name="ElementShortName">hex_error</obj_property>
+      <obj_property name="ObjectShortName">hex_error</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/dpram_adr">
+      <obj_property name="ElementShortName">dpram_adr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_adr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/dpram_dat_w">
+      <obj_property name="ElementShortName">dpram_dat_w[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_dat_w[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/dpram_dat_r">
+      <obj_property name="ElementShortName">dpram_dat_r[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_dat_r[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/dpram_we">
+      <obj_property name="ElementShortName">dpram_we[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_we[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/serial_sink_valid">
+      <obj_property name="ElementShortName">serial_sink_valid</obj_property>
+      <obj_property name="ObjectShortName">serial_sink_valid</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/serial_sink_ready">
+      <obj_property name="ElementShortName">serial_sink_ready</obj_property>
+      <obj_property name="ObjectShortName">serial_sink_ready</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/serial_sink_data">
+      <obj_property name="ElementShortName">serial_sink_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">serial_sink_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/serial_source_valid">
+      <obj_property name="ElementShortName">serial_source_valid</obj_property>
+      <obj_property name="ObjectShortName">serial_source_valid</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/serial_source_ready">
+      <obj_property name="ElementShortName">serial_source_ready</obj_property>
+      <obj_property name="ObjectShortName">serial_source_ready</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/serial_source_data">
+      <obj_property name="ElementShortName">serial_source_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">serial_source_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/sink_hold_valid">
+      <obj_property name="ElementShortName">sink_hold_valid</obj_property>
+      <obj_property name="ObjectShortName">sink_hold_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/sink_hold_data">
+      <obj_property name="ElementShortName">sink_hold_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">sink_hold_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/mmap_m_ack">
+      <obj_property name="ElementShortName">mmap_m_ack</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_ack</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/mmap_m_adr">
+      <obj_property name="ElementShortName">mmap_m_adr[29:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_adr[29:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/mmap_m_dat_w">
+      <obj_property name="ElementShortName">mmap_m_dat_w[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_dat_w[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/mmap_m_dat_r">
+      <obj_property name="ElementShortName">mmap_m_dat_r[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_dat_r[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/mmap_m_sel">
+      <obj_property name="ElementShortName">mmap_m_sel[3:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_sel[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/mmap_m_cyc">
+      <obj_property name="ElementShortName">mmap_m_cyc</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_cyc</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/mmap_m_stb">
+      <obj_property name="ElementShortName">mmap_m_stb</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_stb</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/mmap_m_we">
+      <obj_property name="ElementShortName">mmap_m_we</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_we</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/mmap_m_cti">
+      <obj_property name="ElementShortName">mmap_m_cti[2:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_cti[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/mmap_m_bte">
+      <obj_property name="ElementShortName">mmap_m_bte[1:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_bte[1:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/mmap_m_err">
+      <obj_property name="ElementShortName">mmap_m_err</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_err</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/soc_led">
+      <obj_property name="ElementShortName">soc_led[31:0]</obj_property>
+      <obj_property name="ObjectShortName">soc_led[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/gpio_in">
+      <obj_property name="ElementShortName">gpio_in[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gpio_in[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/gpio_out">
+      <obj_property name="ElementShortName">gpio_out[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gpio_out[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/debug">
+      <obj_property name="ElementShortName">debug[7:0]</obj_property>
+      <obj_property name="ObjectShortName">debug[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/vram_lane">
+      <obj_property name="ElementShortName">vram_lane[1:0]</obj_property>
+      <obj_property name="ObjectShortName">vram_lane[1:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/vram_off">
+      <obj_property name="ElementShortName">vram_off[31:0]</obj_property>
+      <obj_property name="ObjectShortName">vram_off[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/vram_accept">
+      <obj_property name="ElementShortName">vram_accept</obj_property>
+      <obj_property name="ObjectShortName">vram_accept</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/vram_write">
+      <obj_property name="ElementShortName">vram_write</obj_property>
+      <obj_property name="ObjectShortName">vram_write</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_w_addr">
+      <obj_property name="ElementShortName">video_w_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">video_w_addr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_w_data">
+      <obj_property name="ElementShortName">video_w_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">video_w_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_w_valid">
+      <obj_property name="ElementShortName">video_w_valid</obj_property>
+      <obj_property name="ObjectShortName">video_w_valid</obj_property>
    </wvobject>
    <wvobject type="array" fp_name="/tb/lab_top/color_q">
       <obj_property name="ElementShortName">color_q[11:0]</obj_property>
@@ -124,309 +311,29 @@
       <obj_property name="ElementShortName">pixel_x_q2[9:0]</obj_property>
       <obj_property name="ObjectShortName">pixel_x_q2[9:0]</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/osc_vga_r">
-      <obj_property name="ElementShortName">osc_vga_r[3:0]</obj_property>
-      <obj_property name="ObjectShortName">osc_vga_r[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/osc_vga_g">
-      <obj_property name="ElementShortName">osc_vga_g[3:0]</obj_property>
-      <obj_property name="ObjectShortName">osc_vga_g[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/osc_vga_b">
-      <obj_property name="ElementShortName">osc_vga_b[3:0]</obj_property>
-      <obj_property name="ObjectShortName">osc_vga_b[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/osc_state">
-      <obj_property name="ElementShortName">osc_state[3:0]</obj_property>
-      <obj_property name="ObjectShortName">osc_state[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/note_vga_r">
-      <obj_property name="ElementShortName">note_vga_r[3:0]</obj_property>
-      <obj_property name="ObjectShortName">note_vga_r[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/note_vga_g">
-      <obj_property name="ElementShortName">note_vga_g[3:0]</obj_property>
-      <obj_property name="ObjectShortName">note_vga_g[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/note_vga_b">
-      <obj_property name="ElementShortName">note_vga_b[3:0]</obj_property>
-      <obj_property name="ObjectShortName">note_vga_b[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/rstp">
-      <obj_property name="ElementShortName">rstp</obj_property>
-      <obj_property name="ObjectShortName">rstp</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/vsync">
-      <obj_property name="ElementShortName">vsync</obj_property>
-      <obj_property name="ObjectShortName">vsync</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/mic16">
-      <obj_property name="ElementShortName">mic16[15:0]</obj_property>
-      <obj_property name="ObjectShortName">mic16[15:0]</obj_property>
-      <obj_property name="Radix">SIGNEDDECRADIX</obj_property>
-      <obj_property name="WaveformStyle">STYLE_ANALOG</obj_property>
-      <obj_property name="CellHeight">100</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/prev_value">
-      <obj_property name="ElementShortName">prev_value[15:0]</obj_property>
-      <obj_property name="ObjectShortName">prev_value[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/counter">
-      <obj_property name="ElementShortName">counter[19:0]</obj_property>
-      <obj_property name="ObjectShortName">counter[19:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/distance">
-      <obj_property name="ElementShortName">distance[19:0]</obj_property>
-      <obj_property name="ObjectShortName">distance[19:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d0_stp">
-      <obj_property name="ElementShortName">d0_stp[2:0]</obj_property>
-      <obj_property name="ObjectShortName">d0_stp[2:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d0_cnt_high">
-      <obj_property name="ElementShortName">d0_cnt_high[4:0]</obj_property>
-      <obj_property name="ObjectShortName">d0_cnt_high[4:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d0_cnt_low">
-      <obj_property name="ElementShortName">d0_cnt_low[4:0]</obj_property>
-      <obj_property name="ObjectShortName">d0_cnt_low[4:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d0_counter">
-      <obj_property name="ElementShortName">d0_counter[15:0]</obj_property>
-      <obj_property name="ObjectShortName">d0_counter[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d0_distanse">
-      <obj_property name="ElementShortName">d0_distanse[15:0]</obj_property>
-      <obj_property name="ObjectShortName">d0_distanse[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d0_distance_step">
-      <obj_property name="ElementShortName">d0_distance_step</obj_property>
-      <obj_property name="ObjectShortName">d0_distance_step</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d0_stp">
-      <obj_property name="ElementShortName">n_d0_stp[2:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d0_stp[2:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d0_cnt_high">
-      <obj_property name="ElementShortName">n_d0_cnt_high[4:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d0_cnt_high[4:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d0_cnt_low">
-      <obj_property name="ElementShortName">n_d0_cnt_low[4:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d0_cnt_low[4:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d0_counter">
-      <obj_property name="ElementShortName">n_d0_counter[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d0_counter[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d0_distance_step">
-      <obj_property name="ElementShortName">n_d0_distance_step</obj_property>
-      <obj_property name="ObjectShortName">n_d0_distance_step</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d1_stp">
-      <obj_property name="ElementShortName">d1_stp[3:0]</obj_property>
-      <obj_property name="ObjectShortName">d1_stp[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d1_temp_counter">
-      <obj_property name="ElementShortName">d1_temp_counter[9:0]</obj_property>
-      <obj_property name="ObjectShortName">d1_temp_counter[9:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_8_step">
-      <obj_property name="ElementShortName">d1_8_step</obj_property>
-      <obj_property name="ObjectShortName">d1_8_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_4_step">
-      <obj_property name="ElementShortName">d1_4_step</obj_property>
-      <obj_property name="ObjectShortName">d1_4_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_2_step">
-      <obj_property name="ElementShortName">d1_2_step</obj_property>
-      <obj_property name="ObjectShortName">d1_2_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_1_step">
-      <obj_property name="ElementShortName">d1_1_step</obj_property>
-      <obj_property name="ObjectShortName">d1_1_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_8_flag">
-      <obj_property name="ElementShortName">d1_8_flag</obj_property>
-      <obj_property name="ObjectShortName">d1_8_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_4_flag">
-      <obj_property name="ElementShortName">d1_4_flag</obj_property>
-      <obj_property name="ObjectShortName">d1_4_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_2_flag">
-      <obj_property name="ElementShortName">d1_2_flag</obj_property>
-      <obj_property name="ObjectShortName">d1_2_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_1_flag">
-      <obj_property name="ElementShortName">d1_1_flag</obj_property>
-      <obj_property name="ObjectShortName">d1_1_flag</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d1_stp">
-      <obj_property name="ElementShortName">n_d1_stp[3:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d1_stp[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d1_temp_counter">
-      <obj_property name="ElementShortName">n_d1_temp_counter[9:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d1_temp_counter[9:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_16_step">
-      <obj_property name="ElementShortName">n_d1_16_step</obj_property>
-      <obj_property name="ObjectShortName">n_d1_16_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_8_step">
-      <obj_property name="ElementShortName">n_d1_8_step</obj_property>
-      <obj_property name="ObjectShortName">n_d1_8_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_4_step">
-      <obj_property name="ElementShortName">n_d1_4_step</obj_property>
-      <obj_property name="ObjectShortName">n_d1_4_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_2_step">
-      <obj_property name="ElementShortName">n_d1_2_step</obj_property>
-      <obj_property name="ObjectShortName">n_d1_2_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_1_step">
-      <obj_property name="ElementShortName">n_d1_1_step</obj_property>
-      <obj_property name="ObjectShortName">n_d1_1_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_8_flag">
-      <obj_property name="ElementShortName">n_d1_8_flag</obj_property>
-      <obj_property name="ObjectShortName">n_d1_8_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_4_flag">
-      <obj_property name="ElementShortName">n_d1_4_flag</obj_property>
-      <obj_property name="ObjectShortName">n_d1_4_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_2_flag">
-      <obj_property name="ElementShortName">n_d1_2_flag</obj_property>
-      <obj_property name="ObjectShortName">n_d1_2_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d1_1_flag">
-      <obj_property name="ElementShortName">n_d1_1_flag</obj_property>
-      <obj_property name="ObjectShortName">n_d1_1_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_rstp">
-      <obj_property name="ElementShortName">d1_rstp</obj_property>
-      <obj_property name="ObjectShortName">d1_rstp</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/mem_distance_low">
-      <obj_property name="ElementShortName">mem_distance_low[0:63][9:0]</obj_property>
-      <obj_property name="ObjectShortName">mem_distance_low[0:63][9:0]</obj_property>
-      <obj_property name="Radix">UNSIGNEDDECRADIX</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/mem_distance_high">
-      <obj_property name="ElementShortName">mem_distance_high[0:63][9:0]</obj_property>
-      <obj_property name="ObjectShortName">mem_distance_high[0:63][9:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_distance_collection">
-      <obj_property name="ElementShortName">d2_distance_collection[0:63][15:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_distance_collection[0:63][15:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d2_mic_we_z0">
-      <obj_property name="ElementShortName">d2_mic_we_z0</obj_property>
-      <obj_property name="ObjectShortName">d2_mic_we_z0</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d2_mic_we_z1">
-      <obj_property name="ElementShortName">d2_mic_we_z1</obj_property>
-      <obj_property name="ObjectShortName">d2_mic_we_z1</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_stp">
-      <obj_property name="ElementShortName">d2_stp[3:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_stp[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d1_16_step">
-      <obj_property name="ElementShortName">d1_16_step</obj_property>
-      <obj_property name="ObjectShortName">d1_16_step</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_recognize_result">
-      <obj_property name="ElementShortName">d2_recognize_result[5:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_recognize_result[5:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d2_recognize_result_step">
-      <obj_property name="ElementShortName">d2_recognize_result_step</obj_property>
-      <obj_property name="ObjectShortName">d2_recognize_result_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d2_fix_16_step">
-      <obj_property name="ElementShortName">d2_fix_16_step</obj_property>
-      <obj_property name="ObjectShortName">d2_fix_16_step</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_no_distance_cnt">
-      <obj_property name="ElementShortName">d2_no_distance_cnt[15:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_no_distance_cnt[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_max_index">
-      <obj_property name="ElementShortName">d2_max_index[5:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_max_index[5:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_max_value">
-      <obj_property name="ElementShortName">d2_max_value[15:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_max_value[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_stp">
-      <obj_property name="ElementShortName">n_d2_stp[3:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_stp[3:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_index">
-      <obj_property name="ElementShortName">n_d2_index[5:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_index[5:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_recognize_result">
-      <obj_property name="ElementShortName">n_d2_recognize_result[5:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_recognize_result[5:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d2_recognize_result_step">
-      <obj_property name="ElementShortName">n_d2_recognize_result_step</obj_property>
-      <obj_property name="ObjectShortName">n_d2_recognize_result_step</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d2_fix_16_step">
-      <obj_property name="ElementShortName">n_d2_fix_16_step</obj_property>
-      <obj_property name="ObjectShortName">n_d2_fix_16_step</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_no_distance_cnt">
-      <obj_property name="ElementShortName">n_d2_no_distance_cnt[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_no_distance_cnt[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_distance_value">
-      <obj_property name="ElementShortName">n_d2_distance_value[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_distance_value[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d2_distance_we">
-      <obj_property name="ElementShortName">n_d2_distance_we</obj_property>
-      <obj_property name="ObjectShortName">n_d2_distance_we</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/d2_index">
-      <obj_property name="ElementShortName">d2_index[5:0]</obj_property>
-      <obj_property name="ObjectShortName">d2_index[5:0]</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/n_d2_no_distance_flag">
-      <obj_property name="ElementShortName">n_d2_no_distance_flag</obj_property>
-      <obj_property name="ObjectShortName">n_d2_no_distance_flag</obj_property>
-   </wvobject>
-   <wvobject type="logic" fp_name="/tb/lab_top/d2_no_distance_flag">
-      <obj_property name="ElementShortName">d2_no_distance_flag</obj_property>
-      <obj_property name="ObjectShortName">d2_no_distance_flag</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d0_distanse">
-      <obj_property name="ElementShortName">n_d0_distanse[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d0_distanse[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_low_distanse">
-      <obj_property name="ElementShortName">n_low_distanse[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_low_distanse[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_high_distanse">
-      <obj_property name="ElementShortName">n_high_distanse[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_high_distanse[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_max_index">
-      <obj_property name="ElementShortName">n_d2_max_index[5:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_max_index[5:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/n_d2_max_value">
-      <obj_property name="ElementShortName">n_d2_max_value[15:0]</obj_property>
-      <obj_property name="ObjectShortName">n_d2_max_value[15:0]</obj_property>
+   <wvobject type="array" fp_name="/tb/lab_top/video_r_addr">
+      <obj_property name="ElementShortName">video_r_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">video_r_addr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/video_r_data">
+      <obj_property name="ElementShortName">video_r_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">video_r_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/video_reset_done">
+      <obj_property name="ElementShortName">video_reset_done</obj_property>
+      <obj_property name="ObjectShortName">video_reset_done</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/index">
+      <obj_property name="ElementShortName">index[7:0]</obj_property>
+      <obj_property name="ObjectShortName">index[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/sub_index">
+      <obj_property name="ElementShortName">sub_index[2:0]</obj_property>
+      <obj_property name="ObjectShortName">sub_index[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/bitmap_out">
+      <obj_property name="ElementShortName">bitmap_out[7:0]</obj_property>
+      <obj_property name="ObjectShortName">bitmap_out[7:0]</obj_property>
    </wvobject>
    <wvobject type="array" fp_name="/tb/lab_top/clk_mhz">
       <obj_property name="ElementShortName">clk_mhz[31:0]</obj_property>
@@ -480,80 +387,20 @@
       <obj_property name="ElementShortName">w_y[31:0]</obj_property>
       <obj_property name="ObjectShortName">w_y[31:0]</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/threshold">
-      <obj_property name="ElementShortName">threshold[15:0]</obj_property>
-      <obj_property name="ObjectShortName">threshold[15:0]</obj_property>
+   <wvobject type="array" fp_name="/tb/lab_top/hex_timeout_us">
+      <obj_property name="ElementShortName">hex_timeout_us[31:0]</obj_property>
+      <obj_property name="ObjectShortName">hex_timeout_us[31:0]</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/threshold_low">
-      <obj_property name="ElementShortName">threshold_low[15:0]</obj_property>
-      <obj_property name="ObjectShortName">threshold_low[15:0]</obj_property>
+   <wvobject type="array" fp_name="/tb/lab_top/CLK_HZ">
+      <obj_property name="ElementShortName">CLK_HZ[31:0]</obj_property>
+      <obj_property name="ObjectShortName">CLK_HZ[31:0]</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/threshold_high">
-      <obj_property name="ElementShortName">threshold_high[15:0]</obj_property>
-      <obj_property name="ObjectShortName">threshold_high[15:0]</obj_property>
+   <wvobject type="array" fp_name="/tb/lab_top/HEX_TIMEOUT_CYCLES">
+      <obj_property name="ElementShortName">HEX_TIMEOUT_CYCLES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">HEX_TIMEOUT_CYCLES[31:0]</obj_property>
    </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/mic_sample_rate">
-      <obj_property name="ElementShortName">mic_sample_rate[31:0]</obj_property>
-      <obj_property name="ObjectShortName">mic_sample_rate[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/temp_period">
-      <obj_property name="ElementShortName">temp_period[31:0]</obj_property>
-      <obj_property name="ObjectShortName">temp_period[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/temp_1_16_cnt">
-      <obj_property name="ElementShortName">temp_1_16_cnt[9:0]</obj_property>
-      <obj_property name="ObjectShortName">temp_1_16_cnt[9:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/start_level">
-      <obj_property name="ElementShortName">start_level[15:0]</obj_property>
-      <obj_property name="ObjectShortName">start_level[15:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_C">
-      <obj_property name="ElementShortName">freq_100_C[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_C[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_Cs">
-      <obj_property name="ElementShortName">freq_100_Cs[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_Cs[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_D">
-      <obj_property name="ElementShortName">freq_100_D[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_D[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_Ds">
-      <obj_property name="ElementShortName">freq_100_Ds[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_Ds[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_E">
-      <obj_property name="ElementShortName">freq_100_E[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_E[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_F">
-      <obj_property name="ElementShortName">freq_100_F[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_F[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_Fs">
-      <obj_property name="ElementShortName">freq_100_Fs[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_Fs[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_G">
-      <obj_property name="ElementShortName">freq_100_G[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_G[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_Gs">
-      <obj_property name="ElementShortName">freq_100_Gs[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_Gs[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_A">
-      <obj_property name="ElementShortName">freq_100_A[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_A[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_As">
-      <obj_property name="ElementShortName">freq_100_As[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_As[31:0]</obj_property>
-   </wvobject>
-   <wvobject type="array" fp_name="/tb/lab_top/freq_100_B">
-      <obj_property name="ElementShortName">freq_100_B[31:0]</obj_property>
-      <obj_property name="ObjectShortName">freq_100_B[31:0]</obj_property>
+   <wvobject type="array" fp_name="/tb/lab_top/VRAM_BYTES">
+      <obj_property name="ElementShortName">VRAM_BYTES[31:0]</obj_property>
+      <obj_property name="ObjectShortName">VRAM_BYTES[31:0]</obj_property>
    </wvobject>
 </wave_config>

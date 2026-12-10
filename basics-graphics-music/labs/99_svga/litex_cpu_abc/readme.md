@@ -37,6 +37,13 @@ The program basics-graphics-music/labs/99_svga/litex_cpu_abc/application/app/app
 "Hello from PicoRV32!" in the center of the screen.
 
 
+The program then receives a byte over UART, sends it back over UART, and displays it on the screen on the line below "Hello from PicoRV32!".
+
+Command files:
+* load_program.sh — loads the program
+* load_echo.sh — sends the string "012345"
+
+
 ## Structure
 
 ![](./doc/litex_cpu_abc.png)
@@ -63,6 +70,23 @@ The program basics-graphics-music/labs/99_svga/litex_cpu_abc/application/app/app
 Simulation runs together with the SVGA_IMITATOR program, which shows the image being formed.
 The string "Hello from PicoRV32!" appears on frame 50.
 
+Simulation scenario:
+* Reset
+* Program loading
+* Display of the string "Hello from PicoRV32!"
+* Transmission and reception of the six characters "012345" over UART
+    * the transmitted character is compared with the received one
+    * the characters must appear on the screen
+
+
+Simulation in Vivado stops after the string is displayed and a byte is received. The cause is unknown.
+Simulation in Verilator runs to completion.
+
+
 ## Resulting Image
 
-![](./doc/svga_50.png)
+![](./doc/svga_1.png)
+
+## Program View
+
+![](./doc/screenshot_2.png)

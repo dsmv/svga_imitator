@@ -24,11 +24,8 @@ module lab_top
                // pause while the port drains, so synthesis waits 1 s.
                // Simulation keeps 200 us: 1 s of simulated silence is several
                // minutes of Verilator time.
-               `ifdef SYNTHESIS
-               hex_timeout_us = 1_000_000
-               `else
-               hex_timeout_us = 200
-               `endif
+               baud_rate        = 115200,               
+               hex_timeout_us   = 1_000_000
 )
 (
     input                        clk,
@@ -60,7 +57,6 @@ module lab_top
 );
 
     localparam int CLK_HZ             = clk_mhz * 1_000_000;
-    localparam int BAUD               = 115200;
     localparam int HEX_TIMEOUT_CYCLES = hex_timeout_us * clk_mhz;
     localparam int VRAM_BYTES         = 4096;
 
@@ -104,7 +100,7 @@ module lab_top
     uart_receiver
     # (
         .clk_frequency ( CLK_HZ ),
-        .baud_rate     ( BAUD   )
+        .baud_rate     ( baud_rate   )
     )
     uart_receiver_inst
     (
@@ -118,7 +114,7 @@ module lab_top
     uart_transmitter
     # (
         .clk_frequency ( CLK_HZ ),
-        .baud_rate     ( BAUD   )
+        .baud_rate     ( baud_rate   )
     )
     uart_transmitter_inst
     (

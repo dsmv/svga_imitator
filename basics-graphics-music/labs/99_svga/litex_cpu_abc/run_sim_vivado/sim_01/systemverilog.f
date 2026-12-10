@@ -6,12 +6,13 @@
 ../../../../common/seven_segment_display.sv
 ../../../../common/shift_reg.sv
 ../../../../common/strobe_gen.sv
-../../osc_mic.sv
 ../../rtl/uart_receiver.sv
 ../../rtl/uart_transmitter.sv
 ../../rtl/hex_parser.sv
 ../../../svga_abc/rtl/video_memory.sv
 ../../../svga_abc/rtl/text_rom.sv
+../../litex/rtl/cpu_memory.sv
+../../litex/rtl/litex_soc_top_m2.sv
 ../../lab_top.sv
 ../../tb/tb_01/tb_01_if.sv
 ../../tb/tb_01/tb_01_pkg.sv

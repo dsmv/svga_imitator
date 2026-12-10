@@ -13,7 +13,7 @@ static constexpr int kHelloCol = 21;
 
 static constexpr char kHello[] = "Hello from PicoRV32!";
 
-static void vram_putc(int row, int col, uint8_t ch)
+static void  (int row, int col, uint8_t ch)
 {
     vram[row * kCols + col] = ch;
 }

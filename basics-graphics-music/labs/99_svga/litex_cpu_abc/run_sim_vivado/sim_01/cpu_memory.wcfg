@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="\$unit_sim_inn441_sv_1065414413 " />
+            <top_module name="tb" />
+            <top_module name="tb_01_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0 ps"></ZoomStartTime>
+      <ZoomEndTime time="10 ps"></ZoomEndTime>
+      <Cursor1Time time="0 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="282"></NameColumnWidth>
+      <ValueColumnWidth column_width="82"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="15" />
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/a_addr">
+      <obj_property name="ElementShortName">a_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">a_addr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/a_din">
+      <obj_property name="ElementShortName">a_din[31:0]</obj_property>
+      <obj_property name="ObjectShortName">a_din[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/a_we">
+      <obj_property name="ElementShortName">a_we[3:0]</obj_property>
+      <obj_property name="ObjectShortName">a_we[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/a_dout">
+      <obj_property name="ElementShortName">a_dout[31:0]</obj_property>
+      <obj_property name="ObjectShortName">a_dout[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/b_addr">
+      <obj_property name="ElementShortName">b_addr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">b_addr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/b_din">
+      <obj_property name="ElementShortName">b_din[31:0]</obj_property>
+      <obj_property name="ObjectShortName">b_din[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/b_we">
+      <obj_property name="ElementShortName">b_we[3:0]</obj_property>
+      <obj_property name="ObjectShortName">b_we[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/b_dout">
+      <obj_property name="ElementShortName">b_dout[31:0]</obj_property>
+      <obj_property name="ObjectShortName">b_dout[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/mem0">
+      <obj_property name="ElementShortName">mem0[0:4095][7:0]</obj_property>
+      <obj_property name="ObjectShortName">mem0[0:4095][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/mem1">
+      <obj_property name="ElementShortName">mem1[0:4095][7:0]</obj_property>
+      <obj_property name="ObjectShortName">mem1[0:4095][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/mem2">
+      <obj_property name="ElementShortName">mem2[0:4095][7:0]</obj_property>
+      <obj_property name="ObjectShortName">mem2[0:4095][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/mem3">
+      <obj_property name="ElementShortName">mem3[0:4095][7:0]</obj_property>
+      <obj_property name="ObjectShortName">mem3[0:4095][7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/SIZE_KB">
+      <obj_property name="ElementShortName">SIZE_KB[31:0]</obj_property>
+      <obj_property name="ObjectShortName">SIZE_KB[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/cpu_memory_inst/WORDS">
+      <obj_property name="ElementShortName">WORDS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">WORDS[31:0]</obj_property>
+   </wvobject>
+</wave_config>
