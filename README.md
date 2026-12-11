@@ -201,3 +201,4 @@ To restart the simulation session:
 |  :---:                                                                    | :---
 |   [svga_osc](./basics-graphics-music/labs/99_svga/svga_osc/readme.md)     | Microphone signal displayed in oscilloscope mode
 |   [svga_abc](./basics-graphics-music/labs/99_svga/svga_abc/readme.md)     | Using a character generator
+|   [litex_cpu_abc](./basics-graphics-music/labs/99_svga/litex_cpu_abc/readme.md)     | Using a videomemory with CPU

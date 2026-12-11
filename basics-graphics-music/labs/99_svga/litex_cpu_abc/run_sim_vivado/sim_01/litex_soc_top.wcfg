@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="\$unit_sim_inn441_sv_1065414413 " />
+            <top_module name="tb" />
+            <top_module name="tb_01_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0 ps"></ZoomStartTime>
+      <ZoomEndTime time="10 ps"></ZoomEndTime>
+      <Cursor1Time time="0 ps"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="282"></NameColumnWidth>
+      <ValueColumnWidth column_width="82"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="32" />
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/clk">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/debug">
+      <obj_property name="ElementShortName">debug[7:0]</obj_property>
+      <obj_property name="ObjectShortName">debug[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/dpram_adr">
+      <obj_property name="ElementShortName">dpram_adr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_adr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/dpram_dat_r">
+      <obj_property name="ElementShortName">dpram_dat_r[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_dat_r[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/dpram_dat_w">
+      <obj_property name="ElementShortName">dpram_dat_w[31:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_dat_w[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/dpram_we">
+      <obj_property name="ElementShortName">dpram_we[3:0]</obj_property>
+      <obj_property name="ObjectShortName">dpram_we[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/gpio_in">
+      <obj_property name="ElementShortName">gpio_in[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gpio_in[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/gpio_out">
+      <obj_property name="ElementShortName">gpio_out[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gpio_out[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/led">
+      <obj_property name="ElementShortName">led[31:0]</obj_property>
+      <obj_property name="ObjectShortName">led[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_ack">
+      <obj_property name="ElementShortName">mmap_m_ack</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_ack</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_adr">
+      <obj_property name="ElementShortName">mmap_m_adr[29:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_adr[29:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_bte">
+      <obj_property name="ElementShortName">mmap_m_bte[1:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_bte[1:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_cti">
+      <obj_property name="ElementShortName">mmap_m_cti[2:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_cti[2:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_cyc">
+      <obj_property name="ElementShortName">mmap_m_cyc</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_cyc</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_dat_r">
+      <obj_property name="ElementShortName">mmap_m_dat_r[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_dat_r[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_dat_w">
+      <obj_property name="ElementShortName">mmap_m_dat_w[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_dat_w[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_err">
+      <obj_property name="ElementShortName">mmap_m_err</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_err</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_sel">
+      <obj_property name="ElementShortName">mmap_m_sel[3:0]</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_sel[3:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_stb">
+      <obj_property name="ElementShortName">mmap_m_stb</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_stb</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mmap_m_we">
+      <obj_property name="ElementShortName">mmap_m_we</obj_property>
+      <obj_property name="ObjectShortName">mmap_m_we</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/proc_start">
+      <obj_property name="ElementShortName">proc_start</obj_property>
+      <obj_property name="ObjectShortName">proc_start</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/reset_p">
+      <obj_property name="ElementShortName">reset_p</obj_property>
+      <obj_property name="ObjectShortName">reset_p</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/serial_sink_data">
+      <obj_property name="ElementShortName">serial_sink_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">serial_sink_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/serial_sink_ready">
+      <obj_property name="ElementShortName">serial_sink_ready</obj_property>
+      <obj_property name="ObjectShortName">serial_sink_ready</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/serial_sink_valid">
+      <obj_property name="ElementShortName">serial_sink_valid</obj_property>
+      <obj_property name="ObjectShortName">serial_sink_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/serial_source_data">
+      <obj_property name="ElementShortName">serial_source_data[7:0]</obj_property>
+      <obj_property name="ObjectShortName">serial_source_data[7:0]</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/serial_source_ready">
+      <obj_property name="ElementShortName">serial_source_ready</obj_property>
+      <obj_property name="ObjectShortName">serial_source_ready</obj_property>
+   </wvobject>
+   <wvobject type="logic" fp_name="/tb/lab_top/litex_soc_top_m2_inst/serial_source_valid">
+      <obj_property name="ElementShortName">serial_source_valid</obj_property>
+      <obj_property name="ObjectShortName">serial_source_valid</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mem_adr">
+      <obj_property name="ElementShortName">mem_adr[11:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_adr[11:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mem_dat_w">
+      <obj_property name="ElementShortName">mem_dat_w[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_dat_w[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mem_dat_r">
+      <obj_property name="ElementShortName">mem_dat_r[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_dat_r[31:0]</obj_property>
+   </wvobject>
+   <wvobject type="array" fp_name="/tb/lab_top/litex_soc_top_m2_inst/mem_we">
+      <obj_property name="ElementShortName">mem_we[3:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_we[3:0]</obj_property>
+   </wvobject>
+</wave_config>

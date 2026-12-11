@@ -140,7 +140,7 @@ module board_specific_top
 
 
     wire    clk65;
-    localparam clk65_mhz       = 50;
+    localparam clk65_mhz       = 65;
     wire    locked;
     logic   interface_rstp;
       
