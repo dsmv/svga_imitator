@@ -1,0 +1,19 @@
+jhdl-wave-setup 3
+# tb_01: the test handshake, then the SVGA pixel stream.
+divider Clock
+signal /tb/clk radix=binary color=gray
+signal /tb/reset_n radix=binary color=gray
+divider Test
+signal /tb/test_id radix=unsigned color=yellow
+signal /tb/test_start radix=binary color=orange
+signal /tb/test_done radix=binary color=green
+signal /tb/test_timeout radix=binary color=red
+divider Video
+signal /tb/display_on radix=binary color=green
+signal /tb/hsync radix=binary color=magenta
+signal /tb/vsync radix=binary color=magenta
+signal /tb/x radix=unsigned color=cyan
+signal /tb/y radix=unsigned color=cyan
+signal /tb/red radix=hex color=red
+signal /tb/green radix=hex color=green
+signal /tb/blue radix=hex color=blue

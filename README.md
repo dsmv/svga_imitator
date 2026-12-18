@@ -30,6 +30,10 @@ The simulator program also generates image files for each received frame. File n
 
 ## Screenshots
 
+### example traffic_light
+
+![](./basics-graphics-music/labs/99_svga/traffic_light/doc/Screenshot-svga_imitator_all_light.png)
+
 ### example svga_osc - Window (cadr 2)
 
 ![](./doc/svga_osc/example_ocs_window.png)
@@ -202,3 +206,4 @@ To restart the simulation session:
 |   [svga_osc](./basics-graphics-music/labs/99_svga/svga_osc/readme.md)     | Microphone signal displayed in oscilloscope mode
 |   [svga_abc](./basics-graphics-music/labs/99_svga/svga_abc/readme.md)     | Using a character generator
 |   [litex_cpu_abc](./basics-graphics-music/labs/99_svga/litex_cpu_abc/readme.md)     | Using a videomemory with CPU
+|   [traffic_light](./basics-graphics-music/labs/99_svga/traffic_light/README_rus.md) | Traffic light

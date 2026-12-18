@@ -1,5 +1,5 @@
 
-FILE=./env_user.sh
+FILE=../_env_user.sh
 DEFAULT=/tools/Xilinx/Vivado/2023.2/settings64.sh
 
 if [ -f "$FILE" ]; then

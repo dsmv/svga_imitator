@@ -1,0 +1,9 @@
+#
+# 1. copy this file if JanusHDL lives somewhere else
+# 2. set PATH to the folder that contains jhdl and jhdlw
+#
+
+JHDL_BIN=/tools/janushdl-0.29.0-linux-x86_64/bin
+
+echo "$JHDL_BIN"
+export PATH="$JHDL_BIN:$PATH"

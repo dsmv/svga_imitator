@@ -7,13 +7,13 @@
 ../../../../common/shift_reg.sv
 ../../../../common/strobe_gen.sv
 
-../../FSM_1.sv
-../../line.sv
-../../ellipse.sv
-../../complex_filled_ellipse.sv
-../../tick_05s_generator.sv
+../../src/rtl/FSM_1.sv
+../../src/rtl/line.sv
+../../src/rtl/ellipse.sv
+../../src/rtl/complex_filled_ellipse.sv
+../../src/rtl/tick_05s_generator.sv
 
-../../lab_top.sv
+../../src/lab_top.sv
 ../../tb/tb_01/tb_01_if.sv
 ../../tb/tb_01/tb_01_pkg.sv
 ../../tb/tb_01/tb_01.sv

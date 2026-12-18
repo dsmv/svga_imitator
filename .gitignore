@@ -16,6 +16,7 @@ xsim_coverage_report
 *.fst
 global.txt
 env_user.sh
+_env_user.sh
 tmp
 obj_dir
 __pycache__

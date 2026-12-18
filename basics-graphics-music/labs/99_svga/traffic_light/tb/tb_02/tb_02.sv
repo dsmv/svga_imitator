@@ -92,7 +92,7 @@ initial begin  : main_process
 
   automatic int args=-1;
   
-  if( $value$plusargs( "test_id=%0d", args )) begin
+  if( $value$plusargs( "test_id=%d", args )) begin
       if( args>=0 && args<2 )
       test_id = args;
 
@@ -124,8 +124,8 @@ initial begin  : main_process
 //   $display( "cnt_rd: %d", _cnt_rd );
   $display( "cnt_ok: %d", _cnt_ok );
   $display( "cnt_error: %d", _cnt_error );
-  $display("coverage of covergroup cg = %0f", uut.dut.cg.get_coverage());
-    $display("coverage of covergroup cg_transitions_05 = %0f", uut.dut.cg_transitions_05.get_coverage());
+  $display("coverage of covergroup cg = %0f", uut.dut.cg_coverage);
+    $display("coverage of covergroup cg_transitions_05 = %0f", uut.dut.cg_tr_coverage);
 
   
   // $display("coverage of covergroup cg.transitions  = %0f", uut.dut.cg.transitions.get_coverage());
@@ -187,12 +187,12 @@ initial begin : generate_test_sequence
        
        
        #33000ns
-       if(uut.dut.cg.get_coverage()==100.0)
+       if(uut.dut.cg_coverage==100.0)
            _cnt_ok++; 
         else
             _cnt_error++;
         
-       if(uut.dut.cg_transitions_05.get_coverage()==100.0)
+       if(uut.dut.cg_tr_coverage==100.0)
            _cnt_ok++; 
         else
             _cnt_error++;
@@ -270,8 +270,67 @@ fsm_1 uut (
 bind fsm_1 bind_fsm_1 dut(.*);
 
 task test_init ();
-_cn = cn;
 
+endtask
+
+task automatic tb_02_check(input int cycles_cnt);
+    for (int ii = 0; ii < cycles_cnt; ii++) begin
+        check_state('b100, 20);
+        check_state('b110, 6);
+        check_state('b001, 20);
+        check_state('b000, 1);
+        check_state('b001, 1);
+        check_state('b000, 1);
+        check_state('b001, 1);
+        check_state('b000, 1);
+        check_state('b001, 1);
+        check_state('b000, 1);
+        check_state('b001, 1);
+        check_state('b000, 1);
+        check_state('b010, 6);
+    end
+endtask
+
+task automatic check_state(input logic [2:0] mask, input int cycle);
+    automatic int flag_ok;
+    automatic int flag_error;
+    automatic int cnt_05s;
+    automatic logic pred_tick;
+
+    $display("chack_state %h %d", mask, cycle);
+
+    flag_ok = 0;
+    flag_error = 0;
+    cnt_05s = 0;
+    pred_tick = cn.tick_05s;
+
+    for (int ii = 0; ii < 5; ii++) begin
+        @(posedge clk);
+        if ((cn.red_on == mask[2]) && (cn.yellow_on == mask[1]) && (cn.green_on == mask[0]))
+            break;
+    end
+    $display("state found");
+    for (;;) begin
+        @(posedge clk);
+
+        if ((cn.red_on == mask[2]) && (cn.yellow_on == mask[1]) && (cn.green_on == mask[0]))
+            flag_ok++;
+        else
+            flag_error++;
+        if (cn.tick_05s && ~pred_tick) begin
+            cnt_05s++;
+            $display("check %d: %h %h %h", cnt_05s, cn.red_on, cn.yellow_on, cn.green_on);
+        end
+        if (cycle == cnt_05s)
+            break;
+        pred_tick = cn.tick_05s;
+    end
+
+    if (flag_ok > 0 && flag_error == 0)
+        _cnt_ok++;
+    else
+        _cnt_error++;
+    $display("%d %d %d %d", _cnt_ok, _cnt_error, flag_ok, flag_error);
 endtask
 
 logic [3:0] previous_stp;

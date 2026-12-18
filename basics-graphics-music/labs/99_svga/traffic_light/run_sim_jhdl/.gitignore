@@ -1,0 +1,7 @@
+.jhdl
+*.jcache
+*.jhw
+*.vcd
+*.fst
+global.txt
+_env_user.sh

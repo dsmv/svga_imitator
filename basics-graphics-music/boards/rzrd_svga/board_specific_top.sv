@@ -118,6 +118,9 @@ module board_specific_top
     wire [w_green - 1:0] green;
     wire [w_blue  - 1:0] blue;
 
+    wire                 vsync;
+    wire                 hsync;
+
     assign VGA_R = display_on & ( | red   );
     assign VGA_G = display_on & ( | green );
     assign VGA_B = display_on & ( | blue  );
@@ -138,6 +141,8 @@ module board_specific_top
     assign vgaext_hsync = VGA_HSYNC;
     assign vgaext_vsync = VGA_VSYNC;
 
+    assign vsync = VGA_VSYNC;
+    assign hsync = VGA_HSYNC;
 
     wire    clk65;
     localparam clk65_mhz       = 65;
@@ -223,6 +228,8 @@ pll50_65 pll
         `elsif USE_LCD_AS_GPIO
             .gpio ({ LCD_RS, LCD_RW, LCD_E, LCD_D }),
         `endif
+
+        
 
             .*   // mic, sound, mc_we
     );

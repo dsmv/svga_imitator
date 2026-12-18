@@ -3,9 +3,9 @@ input clk,
 input rst,
 input tick_05s,
 
-output reg red_on,
-output reg yellow_on,
-output reg green_on
+input red_on,
+input yellow_on,
+input green_on
 );
 
 logic [2:0] ryg_on;
@@ -72,4 +72,17 @@ endgroup
 
 cvr cg = new ();
 cvr_tr cg_transitions_05 = new ();
+
+// Sampled here so the testbench reads variables, not covergroup methods
+// through a hierarchical name.
+real cg_coverage;
+real cg_tr_coverage;
+
+always @(posedge clk) begin
+    if (!rst) begin
+        cg_coverage = cg.get_coverage();
+        cg_tr_coverage = cg_transitions_05.get_coverage();
+    end
+end
+
 endmodule

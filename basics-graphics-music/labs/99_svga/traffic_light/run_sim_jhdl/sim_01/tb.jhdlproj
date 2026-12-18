@@ -1,0 +1,35 @@
+jhdl-project 1
+# Traffic light, tb_01. Open: jhdlw tb.jhdlproj
+# Run:  jhdl run tb.jhdlproj +test_id=0
+
+source ../../../../tb_common/sim_svga.sv
+source ../../../../../peripherals/inmp441_mic_spi_receiver_65m.sv
+source ../../../../../peripherals/vga.sv
+source ../../../../common/counter_with_enable.sv
+source ../../../../common/seven_segment_display.sv
+source ../../../../common/shift_reg.sv
+source ../../../../common/strobe_gen.sv
+source ../../src/rtl/FSM_1.sv
+source ../../src/rtl/line.sv
+source ../../src/rtl/ellipse.sv
+source ../../src/rtl/complex_filled_ellipse.sv
+source ../../src/rtl/tick_05s_generator.sv
+source ../../src/lab_top.sv
+source ../../tb/tb_01/tb_01_if.sv
+source ../../tb/tb_01/tb_01_pkg.sv
+source ../../tb/tb_01/tb_01.sv
+
+include-dir ../../../../common
+sv-lib ../../../../../../svga_dpi_dll/jhdl/svga_dpi.so
+
+top tb
+
+compat on
+psl off
+native-code on
+ieee-warnings on
+stop-level failure
+exit-level error
+
+wave-setup tb.wavesetup
+waveform sim.jhw

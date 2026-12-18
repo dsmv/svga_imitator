@@ -31,7 +31,24 @@ __Общая структура системы__
 
 Программа имитатора также формирует файлы изображений для каждого полученного кадра. Названия файлов: svga_nn.png, где nn - номер кадра
 
-Примеры изображений:
+
+## Изображения
+
+### example traffic_light
+
+![](./basics-graphics-music/labs/99_svga/traffic_light/doc/Screenshot-svga_imitator_all_light.png)
+
+### example svga_osc - Window (cadr 2)
+
+![](./doc/svga_osc/example_ocs_window.png)
+
+
+### example 2_1_rectangle_ellipse_parabola - Window 
+
+![](./doc/2_1_rectangle_ellipse_parabola/window.png)
+
+
+## Примеры изображений:
 * 2_1_rectangle_ellipse_parabola [2_1_rectangle_ellipse_parabola.md](./doc/2_1_rectangle_ellipse_parabola.md)
 * svga_osc [svga_osc.md](./doc/svga_osc.md)
 * svga_abc [svga_abc.md](./doc/svga_abc.md)
@@ -199,4 +216,7 @@ __Общая структура системы__
 |  :---:                                                                        | :---
 |   [svga_osc](./basics-graphics-music/labs/99_svga/svga_osc/readme_rus.md)     | Отображение сигнала с микрофона в режиме осциллографа
 |   [svga_abc](./basics-graphics-music/labs/99_svga/svga_abc/readme_rus.md)     | Использование знакогенератора
-|   [litex_cpu_abc](./basics-graphics-music/labs/99_svga/litex_cpu_abc/readme.md)     | Использование видеопамяти с процессором
+|   [litex_cpu_abc](./basics-graphics-music/labs/99_svga/litex_cpu_abc/readme_rus.md)     | Использование видеопамяти с процессором
+|   [traffic_light](./basics-graphics-music/labs/99_svga/traffic_light/README_rus.md)     | Светофор
+
+##

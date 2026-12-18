@@ -75,7 +75,7 @@ initial begin  : main_process
 
   automatic int args=-1;
   
-  if( $value$plusargs( "test_id=%0d", args )) begin
+  if( $value$plusargs( "test_id=%d", args )) begin
       if( args>=0 && args<2 )
       test_id = args;
 
@@ -185,6 +185,7 @@ logic               slow_clk;
 logic [3:0]         key;
 logic [3:0]         sw;
 logic [3:0]         led;
+logic [3:0]         led_unused;
 
 // A dynamic seven-segment displa
 
@@ -224,7 +225,7 @@ vga
 
     // Horizontal constants
 
-    /* .H_DISPLAY           ( 1024  ),  // Horizontal display width
+    .H_DISPLAY           ( 1024  ),  // Horizontal display width
     .H_FRONT             (   24  ),  // Horizontal right border (front porch)
     .H_SYNC              (  136  ),  // Horizontal sync width
     .H_BACK              (  160  ),  // Horizontal left border (back porch)
@@ -234,7 +235,7 @@ vga
     .V_DISPLAY           (  768  ),  // Vertical display height
     .V_BOTTOM            (  29   ),  // Vertical bottom border
     .V_SYNC              (  6    ),  // Vertical sync # lines
-    .V_TOP               (  3    ),  // Vertical top border */
+    .V_TOP               (  3    ),  // Vertical top border
     
     .CLK_MHZ                (  clk_mhz  ),   // Clock frequency (50 or 100 MHz)
     .PIXEL_MHZ              (  clk_mhz  )  // Pixel clock of VGA in MHz                
@@ -254,8 +255,10 @@ i_vga
 sim_svga 
 # (
     .clk_mhz            (   clk_mhz ),
-    .screen_width       (   640    ),
-    .screen_height      (   480     ),
+    // .screen_width       (   640    ),
+    // .screen_height      (   480     ),
+    .screen_width       (   1024    ),
+    .screen_height      (   768     ),
 
     .w_x                (   w_x     ),
     .w_y                (   w_y     )
@@ -306,17 +309,17 @@ lab_top
     // Keys, switches, LEDs
 
     .key,
-    .sw,
-    .led,
+    .sw         ( { 4'b0, sw } ),
+    .led        ( { led_unused, led } ),
 
     // A dynamic seven-segment display
 
     .abcdefgh,
-    .digit,
+    .digit      ( digit[7:0] ),
 
     // Graphics
     .vsync,
-    .x,
+    .x          ( x[9:0] ),
     .y,
 
     .red,
