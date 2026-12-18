@@ -32,6 +32,8 @@ The simulator program also generates image files for each received frame. File n
 
 ### example traffic_light
 
+* from https://github.com/tom-737
+
 ![](./basics-graphics-music/labs/99_svga/traffic_light/doc/Screenshot-svga_imitator_all_light.png)
 
 ### example svga_osc - Window (cadr 2)
